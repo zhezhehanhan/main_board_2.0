@@ -15,12 +15,11 @@ void UART_Start_Receive(void)
     
 }
 
-
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
   if(huart->Instance ==USART1)
   {
-    if(rx_buffer[0]==0xA5&&rx_buffer[4]==0x5A)
+    if(rx_buffer[0]==0xA5&&rx_buffer[5]==0x0A)
     {
         led_breath_swtich=rx_buffer[1];
         breath_time=((uint16_t)rx_buffer[2]<<8) | rx_buffer[3];
@@ -35,7 +34,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
             HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_1);
             HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
         }
-        CAN_TxHeaderTypeDef TxHeader;
+            CAN_TxHeaderTypeDef TxHeader;
             uint32_t TxMailbox;
             static uint8_t TxData[3]={0};
             memcpy(TxData,rx_buffer+1,3);
@@ -47,7 +46,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
             TxHeader.TransmitGlobalTime=DISABLE;
 
             HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
-            HAL_UART_Transmit_IT(&huart1,rx_buffer,6);
+            
     }
     HAL_UART_Receive_IT(&huart1,rx_buffer,6);
     

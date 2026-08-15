@@ -3,7 +3,7 @@
 
 CAN_RxHeaderTypeDef RxHeader;
 uint8_t RxData[8];
-volatile uint16_t tim_count_1;
+volatile uint32_t tim_count_1;
 volatile uint16_t breath_time_1=0x00FF;
 
 

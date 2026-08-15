@@ -7,7 +7,7 @@
 #include "led.h"
 
 
-extern volatile uint16_t tim_count_1;
+extern volatile uint32_t tim_count_1;
 extern volatile uint16_t breath_time_1;
 
 #endif
