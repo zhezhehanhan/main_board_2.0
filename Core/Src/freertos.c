@@ -75,6 +75,13 @@ const osThreadAttr_t CANNOISETask_attributes = {
   .stack_size = 128 * 4,
   .priority = (osPriority_t) osPriorityLow,
 };
+/* Definitions for CAN1Taks */
+osThreadId_t CAN1TaksHandle;
+const osThreadAttr_t CAN1Taks_attributes = {
+  .name = "CAN1Taks",
+  .stack_size = 128 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -85,6 +92,7 @@ void LED_Task(void *argument);
 void BEEP_Task(void *argument);
 void WAVE_Task(void *argument);
 void CANNOISE_Task(void *argument);
+void CAN_1_Task(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -126,6 +134,9 @@ void MX_FREERTOS_Init(void) {
 
   /* creation of CANNOISETask */
   CANNOISETaskHandle = osThreadNew(CANNOISE_Task, NULL, &CANNOISETask_attributes);
+
+  /* creation of CAN1Taks */
+  CAN1TaksHandle = osThreadNew(CAN_1_Task, NULL, &CAN1Taks_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -207,6 +218,24 @@ __weak void CANNOISE_Task(void *argument)
     osDelay(1);
   }
   /* USER CODE END CANNOISE_Task */
+}
+
+/* USER CODE BEGIN Header_CAN_1_Task */
+/**
+* @brief Function implementing the CAN1Taks thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_CAN_1_Task */
+__weak void CAN_1_Task(void *argument)
+{
+  /* USER CODE BEGIN CAN_1_Task */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END CAN_1_Task */
 }
 
 /* Private application code --------------------------------------------------*/

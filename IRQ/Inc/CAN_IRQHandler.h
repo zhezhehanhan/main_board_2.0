@@ -8,6 +8,6 @@
 
 
 extern volatile uint32_t tim_count_1;
-extern volatile uint16_t breath_time_1;
+extern volatile float duty_rx;
 
 #endif

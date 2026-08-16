@@ -4,7 +4,7 @@
 CAN_RxHeaderTypeDef RxHeader;
 uint8_t RxData[8];
 volatile uint32_t tim_count_1;
-volatile uint16_t breath_time_1=0x00FF;
+volatile float duty_rx;
 
 
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
@@ -15,8 +15,8 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         {
             if(RxHeader.ExtId==0x02010101)
            {
-            tim_count_1=RxData[0];
-            
+            memcpy(&duty_rx,RxData,sizeof(float));
+            tim_count_1=(uint32_t)duty_rx;            
             }
             else if(RxHeader.ExtId==0x01010101)
            {

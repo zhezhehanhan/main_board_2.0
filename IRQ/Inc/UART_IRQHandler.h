@@ -15,6 +15,7 @@ extern volatile uint8_t Beep_Trigger;
 extern volatile uint16_t breath_time;
 void UART_Start_Receive(void);
 void SendWave(void);
+void can_1(void);
 
 
 #endif

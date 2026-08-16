@@ -61,24 +61,36 @@ void Can_Noise_Task (void *argument)
 {   TickType_t xLastWakeTime_3=xTaskGetTickCount();
      const TickType_t xFrequency_3=pdMS_TO_TICKS(2);
     for(;;)
-    { CAN_TxHeaderTypeDef TxHeader;
-            uint32_t TxMailbox;
-            static uint8_t TxData[3]={0xF,0,0xAB};
-            TxHeader.StdId=0x01C;
-            TxHeader.ExtId=0;
-            TxHeader.IDE=CAN_ID_STD;
-            TxHeader.RTR=CAN_RTR_DATA;
-            TxHeader.DLC=3;
-            TxHeader.TransmitGlobalTime=DISABLE;
+    {       CAN_TxHeaderTypeDef TxHeader;
+            uint32_t TxMailbox;     //用于记录这次发送用掉了哪个邮箱
+         uint8_t TxData [1] = {'A'};
 
-            HAL_CAN_AddTxMessage(&hcan1,&TxHeader,TxData,&TxMailbox);
-   
+        TxHeader.ExtId = 0x0F010102;               //扩展帧ID
+        TxHeader.IDE = CAN_ID_EXT;                 //CAN_ID_EXT) //标准帧
+        TxHeader.RTR = CAN_RTR_DATA;               // 数据帧
+        TxHeader.DLC = 1;                          // 数据长度 (0~8)
+        TxHeader.TransmitGlobalTime = DISABLE;     // 禁用时间戳
 
-           
-
-    cannoiseTaskStackHighWaterMark=uxTaskGetStackHighWaterMark(NULL)*sizeof(StackType_t);
+     HAL_CAN_AddTxMessage (&hcan1, &TxHeader, TxData, &TxMailbox);
     vTaskDelayUntil(&xLastWakeTime_3,xFrequency_3);
-        
+
     }
     
+}
+
+void CAN_1_Task(void *argument)
+{
+   
+  /* USER CODE BEGIN CAN_1_Task */
+   TickType_t xLastWakeTime_4=xTaskGetTickCount();
+     const TickType_t xFrequency_4=pdMS_TO_TICKS(100);
+  /* Infinite loop */
+  for(;;)
+  {
+    can_1();
+    cannoiseTaskStackHighWaterMark=uxTaskGetStackHighWaterMark(NULL)*sizeof(StackType_t);
+    vTaskDelayUntil(&xLastWakeTime_4,xFrequency_4);
+        
+  }
+  /* USER CODE END CAN_1_Task */
 }
